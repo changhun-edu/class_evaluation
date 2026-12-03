@@ -1001,6 +1001,21 @@ i.rec,body.hot i.rec{background:var(--ink);color:#fff}
   .rbt-wrap{border:0;background:none}
 }
 .anstext mark.ev sup,.ab mark.ev sup{line-height:0;vertical-align:5px}
+
+/* ===== 참여 양상: 사분면 ===== */
+.mq{cursor:pointer;outline:0}
+.mq rect{fill:var(--card);stroke:var(--line2);stroke-width:1.2;transition:fill .15s}
+.mq:hover rect{fill:var(--acs)}
+.mq.on rect{fill:var(--pens);stroke:var(--pen);stroke-width:2}
+.mq:focus-visible rect{stroke:var(--ink);stroke-width:2.6}
+.fig .fn{font-family:var(--serif);font-size:19px;font-weight:700;fill:var(--ink)}
+@media(max-width:600px){.fig .fn{font-size:26px}}
+.mdet .hd small{font-family:var(--font);font-size:13px;font-weight:400;color:var(--muted);margin-left:6px}
+.mstall td:first-child{white-space:nowrap;font-weight:700}
+.mstall td:last-child{font-family:var(--serif)}
+.mq5{flex-wrap:wrap}.mq5 button{min-width:60px}
+@media(max-width:640px){.mq5{display:grid;grid-template-columns:repeat(3,1fr)}}
+@media(min-width:641px){.asheet.graded .anstext.log{min-height:236px}}
 </style>
 </head>
 <body>
@@ -1056,6 +1071,7 @@ const IC={
  talk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2l-3-2"/></svg>',
  head:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-3H7a2 2 0 0 1-2-2v-3l-2-1 2-4a7 7 0 0 1 14 2c0 2-1 4-3 5v6"/><path d="M11 9h3M11 12h2"/></svg>',
  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ quad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/><circle cx="16.5" cy="7.5" r="1.6" fill="currentColor"/></svg>',
  cmp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M6 9h1M17 9h1M6 13h1M17 13h1"/></svg>'
 };
 const FLOW4=[['c1','clip','교실 고유 자료','수업 중에 만든 자료'],['c2','spark','AI 활용','범위 정해 쓰고 기록'],['c3','pen','AI 없이 확인','수업 중 변형 문제'],['c4','talk','사람이 확인','발표·질의응답']];
@@ -1088,7 +1104,7 @@ P.home = () => `
 </div>
 <h2>전체 메뉴</h2>
 <div class="mlist">
-${['why','what','how','assess','lab','tools','refs'].map(k=>`<button onclick="go('${k}')"><span class="t">${TT(k)}</span><span class="d">${{why:'AI 시대 교육의 원칙 6가지와 최근 정책 논의',what:'AI 시대의 기본역량과 학교급별 목표',how:'3단계 수업 구조, 학년별 AI 사용 수준, 탐구 수업 설계',assess:'출제 원칙, AI로 뚫린 문항과 고친 문항, AI 대화 기록 평가',lab:'가상 답안·AI 대화 기록 채점과 피드백 연습',tools:'점검기, 루브릭, 프롬프트, 기록지, 피드백 문장',refs:'참고 자료와 사이트 안내'}[k]}</span><span class="ar">›</span></button>`).join('')}
+${['why','what','how','assess','lab','tools','refs'].map(k=>`<button onclick="go('${k}')"><span class="t">${TT(k)}</span><span class="d">${{why:'AI 시대 교육의 원칙 7가지와 최근 정책 논의',what:'AI 시대의 기본역량과 학교급별 목표',how:'3단계 수업 구조, 학년별 AI 사용 수준, 학생의 참여 양상, 탐구 수업 설계',assess:'출제 원칙, AI로 뚫린 문항과 고친 문항, AI 대화 기록 평가',lab:'가상 답안·AI 대화 기록 채점과 피드백 연습',tools:'문항·수업 점검기, 루브릭, 프롬프트, 기록지, 피드백 문장',refs:'참고 자료와 사이트 안내'}[k]}</span><span class="ar">›</span></button>`).join('')}
 </div>
 `;
 
@@ -1096,7 +1112,7 @@ P.why = () => `
 ${crumb(TT('why'))}
 <h1>왜 바뀌어야 하나</h1>
 ${tldr(['AI를 쓸지 말지보다 <b>학생이 생각하는 과정을 AI에게 넘겨주지 않는 것</b>이 핵심입니다.','차단만으로는 부족합니다. 학생은 집에서도 AI를 씁니다.','가장 효과가 큰 것은 <b>평가 설계</b>를 바꾸는 일입니다.'],'학교 안에서는 생각을 대신하는 AI를 막고, 수업에서는 생각을 돕는 AI를 가르치고, 평가에서는 생각의 과정을 확인한다.')}
-<h2>AI 시대 교육의 원칙 6가지</h2>
+<h2>AI 시대 교육의 원칙 7가지</h2>
 <div class="rowsb"><p class="small muted" style="margin:0">굵은 문장만 읽어도 흐름이 잡힙니다. 설명은 필요할 때 펼쳐 보세요.</p><button class="btn sm" id="pdAll" onclick="pdToggle()">설명 모두 펼치기</button></div>
 <div class="g2">
   ${pcard('1','이해는 대신 쌓아 줄 수 없다','AI는 답을 주지만, 기억과 이해는 학생이 직접 생각하고 고칠 때 쌓입니다.','AI는 몇 초 만에 그럴듯한 답을 만듭니다. 그러나 기억과 이해는 학생이 직접 생각하고, 틀리고, 고치는 과정에서 쌓입니다. 생각을 AI에 맡기면 결과물은 남아도 배움은 남지 않습니다.')}
@@ -1105,6 +1121,7 @@ ${tldr(['AI를 쓸지 말지보다 <b>학생이 생각하는 과정을 AI에게 
   ${pcard('4','평가는 확인에서 성장으로','학습의 결과(of)에서 학습을 위한(for), 학습으로서의(as) 평가로 옮겨 갑니다.','평가는 학습 결과를 확인하는 평가(of)에서 학습을 돕는 평가(for), 평가 참여 자체가 배움이 되는 평가(as)로 무게가 옮겨 가고 있습니다. 서·논술형 평가는 학생의 생각을 드러내 이 순환을 돕는 핵심 도구입니다.')}
   ${pcard('5','막는 평가와 바꾸는 평가','선발 시험은 지키고, 학교 평가는 방식 자체를 바꿉니다.','당락이 걸린 선발 시험은 기기 통제와 감독 강화로 공정성을 지켜야 합니다. 그러나 학교 평가의 목적은 배움의 확인이므로, AI가 대신할 수 없는 것을 평가하도록 방식 자체를 바꾸는 쪽이 맞습니다.')}
   ${pcard('6','차단만으로는 부족하다','학생은 집에서도 AI를 씁니다. 가장 효과가 큰 것은 평가 설계입니다.','학교 기기와 학교망에서 막아도 학생은 집에서 AI를 씁니다. 교실에서만 만들어지는 자료, AI 없이 확인하는 단계, 사람이 직접 묻는 단계가 들어가면 대신 써 온 결과물은 힘을 잃습니다.')}
+  ${pcard('7','학습자는 한 집단이 아니다','AI가 호기심을 넓혀 준다는 기대는 스스로 묻는 학생을 전제합니다. 같은 AI도 학생에 따라 전혀 다르게 작동합니다.','AI가 지적 탐구를 넓혀 줄 것이라는 전망은 이미 질문할 줄 알고 답을 판단할 수 있는 학습자를 떠올리기 쉽습니다. 그러나 교실에는 조용히 따라가기만 하는 학생, 점수에 맞춰 성실히 공부하는 학생, 배움 자체를 거부하는 학생도 있습니다. 같은 AI가 누군가에게는 탐구의 도구가, 누군가에게는 최소한의 노력으로 끝내거나 성취를 최적화하는 도구가 됩니다. 수업과 평가는 학생이 지금 어떤 모습으로 참여하고 있는지에서 출발해야 합니다. <button class="lnk" onclick="go(\'how\',{},1);jump(\'h-mode\')">같은 수업, 다른 학생 보기</button>')}
 </div>
 <h2>최근 정책 논의 동향</h2>
 <p class="small muted">논의 현황을 소개한 것이며, 이 사이트가 특정 정책을 지지하거나 반대하는 것은 아닙니다. 세부 내용은 각 기관의 공식 발표를 확인하세요.</p>
@@ -1156,13 +1173,63 @@ const STAIRS=[
 let stairI=0;
 function stairDet(i){const s=STAIRS[i];return `<div class="hd">${{'초1·2':'초등 1~2학년','초3':'초등 3학년','초4':'초등 4학년','초5':'초등 5학년','초6':'초등 6학년','중':'중학교','고':'고등학교'}[s[0]]}</div>
  <div class="rw"><span class="k">AI 사용 방식</span><span><b>${s[3]}</b></span></div><div class="rw"><span class="k">수업 중심</span><span>${s[4]}</span></div><div class="rw"><span class="k">대표 활동</span><span>${s[5]}</span></div><div class="rw"><span class="k">유의점</span><span>${s[6]}</span></div>`}
+/* 참여 양상 4가지 (참여 × 주도성) — 순서: 승객, 성취, 저항, 탐구 */
+const MODES=[
+ {n:'수동적 승객형',en:'Passenger',pos:'참여 낮음 · 주도성 낮음',
+  look:'조용히 앉아 과제를 내고, 성적이 나쁘지 않을 때도 많습니다.',
+  miss:'행동은 참여하지만 생각과 마음은 비어 있습니다. 조용함을 이해로 착각하기 쉽습니다.',
+  how:'출구 카드·한 줄 질문으로 생각을 보이게 하고, 범위를 정한 선택을 주고, 익명·짝 대화처럼 발언 부담이 낮은 통로를 엽니다. 학생의 답 하나를 수업에 실제로 반영합니다.',
+  aiR:'과제를 최소한의 노력으로 끝내는 도구가 됩니다.',aiP:'AI 답 아래 “내 생각 한 줄”, “AI와 다른 점 하나”를 남기게 하면 자기 몫이 생깁니다.',
+  go:'작은 질문 만들기부터. 생각과 마음의 참여를 조금씩 되살립니다.',
+  stall:'① 내 생각 먼저 — 빈칸으로 두거나 “몰라요”',say:'“둘 중 하나만 골라 볼까? 틀려도 괜찮아.”'},
+ {n:'성취형',en:'Achiever',pos:'참여 높음 · 주도성 낮음',
+  look:'성실하고 성적이 높으며, 평가 기준에 맞춰 공부를 잘 관리합니다.',
+  miss:'목표와 성공 기준이 늘 밖에서 주어집니다. 점수에 대한 불안과 소진이 가장 늦게 발견됩니다.',
+  how:'기존 과제에 “나의 질문” 한 칸을 더하고, 평가 기준 일부를 함께 정하고, 점수에 반영하지 않는 탐구 구간을 둡니다. 처음부터 잘하기보다 고쳐 가는 과정을 인정합니다.',
+  aiR:'평가 기준에 맞춘 결과물을 최적화하는 도구가 됩니다.',aiP:'AI와 나눈 과정, 받아들인 것과 버린 것의 근거를 함께 내게 하면 판단력이 자랍니다.',
+  go:'성실성은 그대로 두고, 노력의 방향을 자기 질문과 판단으로 넓힙니다.',
+  stall:'③ 다시 내 말로 — AI 답을 매끈하게 옮겨 씀',say:'“AI 답에서 버린 것 하나는 뭐야? 왜 버렸어?”'},
+ {n:'저항형',en:'Resister',pos:'참여 낮음 · 주도성 높음',
+  look:'과제를 거부하거나 이의를 제기하고, 때로 수업을 방해합니다.',
+  miss:'의지가 없는 것이 아니라 행위성이 배움 밖으로 향하고 있습니다. 실패, 관계, 의미, 공정성 가운데 무엇에 저항하는지 읽어야 합니다.',
+  how:'요구할 때 이유를 말하고 부정적인 감정을 인정합니다. 이의를 제기할 정당한 통로와 작은 성공 경험을 만듭니다. 경계는 분명하게, 관계는 끊지 않게 합니다.',
+  aiR:'거부하거나 대충 해치우는 수단이 됩니다.',aiP:'“AI 답에서 틀린 곳 찾기”, “AI에 반박하기”처럼 의심 자체를 과제로 바꿀 수 있습니다.',
+  go:'행위성의 크기는 살리고 방향만 배움 쪽으로 돌립니다.',
+  stall:'시작하기 전 — 아예 거부하거나 AI로 해치움',say:'“이 AI 답에서 틀린 곳 하나만 찾아 줄래?”'},
+ {n:'탐구형',en:'Explorer',pos:'참여 높음 · 주도성 높음',
+  look:'자기 질문을 가지고 깊이 참여하며, 수업의 방향에도 영향을 줍니다.',
+  miss:'이상적인 학생으로 보여 방치되기 쉽습니다. 경직된 수업을 만나면 저항형으로 옮겨 갈 수 있습니다.',
+  how:'기본 과제 뒤에 갈 확장 경로를 두고, 수업 설계에 의견을 낼 기회를 줍니다. 근거와 반론을 요구하고, 하나의 탐구를 끝까지 마무리하는 경험을 만듭니다.',
+  aiR:'검증 없이 넓어지기만 하는 탐구가 됩니다.',aiP:'여러 AI 설명을 비교·반박하고 출처를 확인하는 강력한 탐구 도구가 됩니다.',
+  go:'탐구를 유지하며 깊이와 폭을 키웁니다. 이 학생이 탐구하게 된 조건을 다른 학생에게 넓힙니다.',
+  stall:'② AI와 비교 — 넓어지기만 하고 검증이 없음',say:'“그게 맞다는 증거는 뭐야? 하나로 마무리해 볼까?”'}
+];
+let modeI=0;
+function modeDet(k){const m=MODES[k];return `<div class="hd">${m.n}<small>${m.en} · ${m.pos}</small></div>
+ <div class="rw"><span class="k">겉모습</span><span>${m.look}</span></div><div class="rw"><span class="k">놓치기 쉬운 것</span><span>${m.miss}</span></div><div class="rw"><span class="k">수업에서</span><span>${m.how}</span></div><div class="rw"><span class="k">AI의 위험</span><span>${m.aiR}</span></div><div class="rw"><span class="k">AI의 가능성</span><span>${m.aiP}</span></div><div class="rw"><span class="k">지향</span><span><b>${m.go}</b></span></div>`}
+function modeSel(k){modeI=k;document.querySelectorAll('.mq').forEach(g=>{const on=+g.dataset.k===k;g.classList.toggle('on',on);g.setAttribute('aria-pressed',on)});const d=document.getElementById('mdet');if(d)d.innerHTML=modeDet(k)}
+function quadSVG(){
+  const x0=120,xm=380,x1=640,y0=20,ym=170,y1=320,gp=3,W=680,H=360;
+  const Q=[[x0,ym+gp,'L','B'],[xm+gp,ym+gp,'R','B'],[x0,y0,'L','T'],[xm+gp,y0,'R','T']];
+  const w=xm-x0-gp,h=ym-y0-gp;
+  let g='';
+  Q.forEach((q,k)=>{const m=MODES[k],L=q[2]==='L',tx=L?q[0]+18:x1-18,an=L?'start':'end',ny=q[3]==='T'?q[1]+34:y1-40;
+    g+=`<g class="mq${k===modeI?' on':''}" data-k="${k}" role="button" tabindex="0" aria-pressed="${k===modeI}" aria-label="${m.n}: ${m.pos}" onclick="modeSel(${k})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();modeSel(${k})}"><rect x="${q[0]}" y="${q[1]}" width="${w}" height="${h}" rx="4"/><text x="${tx}" y="${ny}" text-anchor="${an}" class="fn">${m.n}</text><text x="${tx}" y="${ny+22}" text-anchor="${an}" class="fs">${m.pos}</text></g>`});
+  const arr=(ax,ay,bx,by,d)=>{const a=Math.atan2(by-ay,bx-ax),hl=11,s=.5;const p=t=>`${(bx-hl*Math.cos(a+t)).toFixed(1)} ${(by-hl*Math.sin(a+t)).toFixed(1)}`;
+    return `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="var(--pen)" stroke-width="2.2" stroke-linecap="round"${d?' stroke-dasharray="6 6" opacity=".65"':''}/><path d="M${p(-s)}L${bx} ${by}L${p(s)}" fill="none" stroke="var(--pen)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"${d?' opacity=".65"':''}/>`};
+  let a=arr(300,98,446,98)+arr(446,122,300,122,1)+arr(300,252,446,158)+arr(560,250,560,150);
+  a+=`<text x="373" y="146" text-anchor="middle" class="fs">경직된 수업이면</text>`;
+  const ax=`<text x="${x0}" y="${y1+26}" class="fs">낮음</text><text x="${xm}" y="${y1+26}" text-anchor="middle" class="fl">참여 →</text><text x="${x1}" y="${y1+26}" text-anchor="end" class="fs">높음</text>
+   <text x="${x0-10}" y="${y0+14}" text-anchor="end" class="fs">높음</text><text x="${x0-10}" y="${y1-4}" text-anchor="end" class="fs">낮음</text><text transform="translate(${x0-44} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle" class="fl">주도성 →</text>`;
+  return `<svg class="fig" viewBox="0 0 ${W} ${H}" role="group" aria-label="참여와 주도성에 따른 네 가지 참여 양상. 칸을 누르면 설명이 바뀝니다."><title>참여 양상 사분면</title>${g}<g pointer-events="none" aria-hidden="true">${a}</g>${ax}</svg>`;
+}
 function stairSel(i){stairI=i;document.querySelectorAll('.stair').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});document.getElementById('sdet').innerHTML=stairDet(i)}
 
 P.how = () => `
 ${crumb(TT('how'))}
 <h1>어떻게 가르칠까</h1>
-${secnav([['h-3s','3단계 수업 구조'],['h-grade','학년별 AI 사용'],['h-deep','탐구 수업 설계'],['h-level','학교급별 수업'],['h-no','다시 볼 수업']],1)}
-${tldr(['수업의 무게중심을 <b>답을 내는 활동</b>에서 <b>생각이 드러나는 활동</b>으로 옮깁니다.','기본 구조는 <b>내 생각 먼저 → AI와 비교 → 다시 내 말로</b>입니다.','AI 사용 범위는 학년에 따라 계단처럼 넓혀 갑니다.'])}
+${secnav([['h-3s','3단계 수업 구조'],['h-grade','학년별 AI 사용'],['h-mode','같은 수업, 다른 학생'],['h-deep','탐구 수업 설계'],['h-level','학교급별 수업'],['h-no','다시 볼 수업']],1)}
+${tldr(['수업의 무게중심을 <b>답을 내는 활동</b>에서 <b>생각이 드러나는 활동</b>으로 옮깁니다.','기본 구조는 <b>내 생각 먼저 → AI와 비교 → 다시 내 말로</b>입니다.','AI 사용 범위는 학년에 따라 계단처럼 넓혀 갑니다.','같은 수업도 학생의 <b>참여 양상</b>에 따라 멈추는 곳이 다릅니다.'])}
 <h2 id="h-3s">기본 구조: 내 생각 → AI → 다시 내 말로</h2>
 ${flow3()}
 <p class="small muted">첫 단계의 기록이 나중에 “무엇이 내 생각이었나”를 가르는 기준이 됩니다. 짧아도 반드시 AI보다 먼저 남기게 하세요.</p>
@@ -1174,6 +1241,22 @@ ${flow3()}
 <div class="saxis"><span>사용 범위 좁음</span><span>사용 범위 넓음 · 책임도 커짐</span></div>
 <div class="sdet" id="sdet">${stairDet(stairI)}</div>
 <p class="xs muted" style="margin-top:8px">14세 미만은 개인정보 수집에 보호자 동의가 필요하고, 많은 생성형 AI 서비스가 이용 연령을 제한합니다. 초등에서는 학교가 지정하고 동의 절차를 거친 교육용 도구만 쓰는 것을 전제로 합니다.</p>
+
+<h2 id="h-mode">같은 수업, 다른 학생</h2>
+<aside class="mnote"><span class="mh">유형이 아니라 상태</span>같은 학생도 교과, 교사, 과제에 따라 다른 칸에 놓입니다. 학생에게 이름을 붙이는 틀이 아니라, 지금의 모습을 만든 조건을 읽는 틀로 쓰세요.</aside>
+<p>3단계 수업 구조는 스스로 질문하는 학생에게 가장 잘 작동합니다. 그러나 교실에는 다른 학생도 있습니다. <b>참여</b>(배움에 행동·생각·마음을 쏟는 정도)와 <b>주도성</b>(배움의 방향에 자기 뜻을 드러내고 영향을 주려는 힘)을 따로 보면 네 가지 모습이 보입니다.</p>
+<p class="small muted" style="margin-bottom:0">칸을 누르면 아래 내용이 바뀝니다. 화살표는 수업이 도와야 할 이동 방향입니다.</p>
+${quadSVG()}
+<div class="sdet mdet" id="mdet">${modeDet(modeI)}</div>
+<aside class="mnote blue"><span class="mh">같은 기법, 다른 처방</span>선택권을 넓히면 탐구형에게는 연료가 되지만 승객형에게는 “뭘 해야 할지 모르는” 부담이 됩니다. 승객형과 저항형에게는 범위를 정한 선택(둘 중 하나)부터 시작하세요.</aside>
+<h3>3단계 수업에서 멈추는 곳</h3>
+<p class="small muted">같은 3단계 수업이라도 학생에 따라 멈추는 단계가 다르고, 건넬 말도 다릅니다.</p>
+<div class="tw"><table class="mstall"><tr><th>양상</th><th>멈추는 곳</th><th>교사의 한마디</th></tr>
+${MODES.map(m=>`<tr><td>${m.n}</td><td>${m.stall}</td><td>${m.say}</td></tr>`).join('')}
+</table></div>
+<div class="callout"><p><b>저항은 문제행동이기 전에 신호입니다.</b> “왜 안 하니?”보다 “무엇에 막혀 있니?”를 먼저 물어보세요. 실패에 대한 두려움, 교사·친구와의 관계, 배우는 의미, 규칙의 공정성 가운데 무엇에 저항하는지에 따라 처방이 달라집니다. 수업 방해에는 분명한 경계를 두되, 경계를 세운 뒤에는 관계를 회복할 시간을 따로 가지세요. 학교 밖 어려움이 얽혀 있다면 학생맞춤통합지원 체계로 연결합니다.</p></div>
+<p class="small">내 수업은 네 모습의 학생을 두루 생각하고 있을까요? <button class="lnk" onclick="go('tools',{tab:6})">누구를 위한 수업인가 점검기</button> · 학생에게 건넬 말은 <button class="lnk" onclick="go('tools',{tab:4})">피드백 문장 모음</button> · 연습은 <button class="lnk" onclick="go('lab',{item:6})">대화 기록으로 참여 양상 읽기</button></p>
+<p class="small muted">탐구형은 모든 수업이 출발할 때 가정할 수 있는 학생이 아니라, 교육을 통해 더 많은 학생이 경험하도록 만들어야 할 모습입니다. 탐구형만을 전제로 AI 활용 수업을 설계하면 이미 그런 힘을 가진 학생과 다른 학생 사이의 격차가 커질 수 있습니다.</p>
 
 <h2 id="h-deep">깊이 있는 탐구 수업으로 설계하기</h2>
 <p>핵심 아이디어를 중심으로 탐구하고, 실행하고, 성찰하는 흐름으로 설계하면 AI가 대신하기 어려운 수업이 됩니다.</p>
@@ -1374,7 +1457,7 @@ P.home = () => `
 
 <h2 style="margin-top:54px">차례</h2>
 <div class="toc2">
-${['why','what','how','assess','lab','tools','refs'].map(k=>`<button onclick="go('${k}')"><span class="n">${NUM[k]}</span><span class="t">${TITLES[k]}</span><span class="dots"></span><span class="d">${{why:'원칙 6가지와 정책 논의',what:'기본역량과 학교급별 목표',how:'3단계 수업 구조, 학년별 AI 사용',assess:'출제 원칙, 문항 사례, AI 대화 기록 평가',lab:'답안·대화 기록 채점 연습',tools:'점검기, 루브릭, 프롬프트, 기록지',refs:'참고 자료와 사이트 안내'}[k]}</span></button>`).join('')}
+${['why','what','how','assess','lab','tools','refs'].map(k=>`<button onclick="go('${k}')"><span class="n">${NUM[k]}</span><span class="t">${TITLES[k]}</span><span class="dots"></span><span class="d">${{why:'원칙 7가지와 정책 논의',what:'기본역량과 학교급별 목표',how:'3단계 수업, 학년별 AI 사용, 참여 양상',assess:'출제 원칙, 문항 사례, AI 대화 기록 평가',lab:'답안·대화 기록 채점 연습',tools:'문항·수업 점검기, 루브릭, 프롬프트, 기록지',refs:'참고 자료와 사이트 안내'}[k]}</span></button>`).join('')}
 </div>
 `;
 
@@ -1470,9 +1553,18 @@ ${depthSVG()}
  <div><span class="w">학생 B, 함께 생각하는 대화</span><div class="anstext log" style="margin-top:8px">${fmtAns({isLog:1},'학생 ▶ 우리 모둠은 물 50mL에 소금이 5숟가락까지 녹았어. 옆 모둠은 7숟가락이야. 왜 다를 수 있어?\n학생 ▶ 네가 말한 이유 중 숟가락에 담은 양은 우리가 확인할 수 있을 것 같아. 어떻게 확인해?\n학생 ▶ 나는 물이 두 배면 10숟가락쯤 녹을 것 같아. 답은 말하지 말고 내가 놓친 것만 알려 줘.')}</div></div>
 </div>
 <p class="small">두 학생 모두 결과물에 “10숟가락”이라고 쓸 수 있습니다. 차이는 대화 기록에서 드러납니다.</p>
-<h3>대화 기록 채점 기준 (초등 고학년~중학교)</h3>
+<h3>대화 기록은 참여 양상을 보여 주는 창</h3>
+<p class="small muted">학생이 AI에 거는 말에는 배움을 대하는 태도가 드러납니다. 한 번의 기록으로 학생을 단정하지 말고, 어떤 도움이 필요한지 읽는 단서로 쓰세요. <button class="lnk" onclick="go('how',{},1);jump('h-mode')">참여 양상 자세히</button></p>
+<div class="dl2">
+ <div><b>승객형</b><span class="q">“정답만 알려 줘.”</span><div class="s">생각을 통째로 맡깁니다. 우리 자료를 넣는 질문 틀부터 줍니다.</div></div>
+ <div><b>성취형</b><span class="q">“보고서에 쓸 문장으로 만들어 줘.”</span><div class="s">자료는 넣지만 결과물을 맡깁니다. 받아들인 것과 버린 것의 근거를 묻습니다.</div></div>
+ <div><b>저항형</b><span class="q">기록이 비어 있거나 과제와 무관한 대화</span><div class="s">거부의 표현일 수 있습니다. 감점보다 무엇에 막혔는지 먼저 묻습니다.</div></div>
+ <div><b>탐구형</b><span class="q">“답은 말하지 말고 놓친 것만 알려 줘.”</span><div class="s">함께 생각합니다. 출처와 반론까지 확인하게 합니다.</div></div>
+</div>
+<h3 style="margin-top:28px">대화 기록 채점 기준 (초등 고학년~중학교)</h3>
 ${rubTable(LAB[6])}
 <aside class="mnote blue"><span class="mh">질문 문장 틀</span><ul><li>우리 결과는 ___인데, ___</li><li>내 생각은 ___인데, 맞는지 따져 줘.</li><li>답은 말하지 말고 놓친 것만 알려 줘.</li><li>네 말 중에 틀릴 수 있는 건 뭐야?</li></ul></aside>
+<aside class="mnote"><span class="mh">문장 틀의 역설</span>성취형 학생에게 질문 문장 틀은 점수를 받는 ‘정답 문장’이 될 수 있습니다. 문장만 외워 쓰는 기록이 늘지 않도록, 대화 기록은 성적보다 피드백으로 먼저 쓰고 구술과 함께 봅니다.</aside>
 <h3>피드백은 “다음엔 이렇게 물어봐”로</h3>
 <p class="small">학생이 바로 따라 할 수 있는 질문 문장 틀을 줍니다. 고등학교는 출처 요청, 한계 질문(“이 답이 틀릴 수 있는 경우는?”)을 더할 수 있습니다.</p>
 <p><button class="btn sm pri" onclick="go('lab',{item:6})">대화 기록 채점 연습하기</button></p>
@@ -1746,6 +1838,26 @@ LAB.push({ g:'초등 5학년', s:'과학', sh:'초5 대화 기록', t:'AI 대화
     sc:[1,1,0,0], why:['궁금한 점은 분명하지만 우리 실험 숫자가 없음','“아까 저어도 남았는데”로 자기 경험은 드러나지만 예측은 없음','AI 답을 근거로 젓기 → 온도로 질문을 좁혀 감','“네 말이 맞는지 확인하려면”으로 검증 방법을 물음'],
     fb:['AI의 설명을 우리 실험으로 확인하는 것이 목표예요.','AI의 말을 실제 경험과 비교하고, 확인할 실험까지 물은 점이 훌륭해요.','처음 질문에 우리 모둠 숫자를 넣어 보세요. 그리고 따뜻한 물이면 몇 숟가락쯤 녹을지 내 예측을 먼저 말해 보세요.']}
   ]});
+/* 7번 문항: 참여 양상 읽기 예시 (m: 0 승객, 1 성취, 2 저항, 3 탐구, 4 판단 보류) */
+const MLAB=['승객형','성취형','저항형','탐구형','판단 보류'];
+LAB[6].modeEx=[
+ {m:3,why:'우리 모둠 숫자로 묻고, 자기 예측을 먼저 말하고, AI 답에서 확인할 수 있는 것을 골라 질문을 좁혔습니다. 배움에 깊이 참여하면서 대화의 방향도 스스로 정합니다.',
+  ask:'“다른 교과에서도 이렇게 물어보니?”처럼 이 모습이 다른 활동에서도 나타나는지 확인합니다.',next:'출처를 묻거나 AI의 답에 반론을 세워 보게 해 탐구를 더 엄밀하게 만듭니다.'},
+ {m:0,why:'우리 자료도 자기 생각도 없이 질문이 점점 짧아지다 “정답만 알려 줘”로 끝납니다. 과제를 최소한으로 끝내려는 모습에 가깝습니다. 다만 이 말이 활동에 대한 반발이라면 저항형일 수도 있습니다.',
+  ask:'“실험할 때는 어땠어?”, “이 활동이 어떻게 느껴졌어?”로 무관심인지 반발인지 먼저 가립니다.',next:'“우리 모둠은 ○숟가락이 녹았는데”로 시작하는 질문 틀 하나만 건네 작은 질문부터 만들게 합니다.'},
+ {m:1,why:'우리 자료를 넣어 성실하게 물었지만, 예측과 보고서 문장을 AI에게 맡겼습니다. 과제를 잘 완성하는 것이 목표인 모습입니다.',
+  ask:'“보고서 문장을 네 말로 바꾼다면?”, “점수가 없다면 무엇을 더 물어보고 싶어?”로 자기 질문이 있는지 봅니다.',next:'AI 답에서 받아들인 것과 버린 것을 근거와 함께 쓰게 해 노력의 방향을 판단 쪽으로 넓힙니다.'},
+ {m:4,why:'자기 예측을 먼저 말한 것은 주도성의 신호지만, 한 번 묻고 끝나 얼마나 참여했는지 알 수 없습니다. 빨리 끝내려 한 승객형일 수도, 확인만 받으면 되는 성취형일 수도 있습니다. 이렇게 짧은 기록은 판단을 보류하는 것이 맞습니다.',
+  ask:'“AI가 ‘같은 온도라면’이라고 했는데, 우리 실험은 어땠을까?”로 한 번 더 묻고 반응을 봅니다.',next:'이어 묻는 경험을 만들어 줍니다. 다음 대화에서는 질문을 최소 세 번 이어 가게 합니다.'},
+ {m:3,why:'처음 질문은 막연했지만 AI의 설명을 실제 경험(“저어도 남았는데”)과 대조하며 질문을 좁히고, 확인할 실험까지 물었습니다. 탐구형으로 들어서는 모습입니다.',
+  ask:'“따뜻한 물이면 몇 숟가락쯤일 것 같아?”로 자기 예측을 말할 수 있는지 확인합니다.',next:'처음 질문부터 우리 모둠 숫자를 넣게 하면 탐구가 더 빨리 깊어집니다.'}
+];
+function labModeRes(L,a,R){const E=L.modeEx[a];let v='';
+  if(R&&R.mode!=null){v=R.mode===E.m?'<span class="mk-ok">같음</span>':R.mode===4?'<span class="mk-ok">보류도 타당</span>':E.m===4?'<span class="mk-no">예시는 판단 보류</span>':'<span class="mk-no">다름</span>'}
+  return `${R?`<p class="small" style="margin:0 0 4px">나: <b>${R.mode==null?'고르지 않음':MLAB[R.mode]}</b> ${v}</p>`:''}
+  <div class="fbx"><span class="k">예시</span><span><b>${MLAB[E.m]}</b> — ${E.why}</span><span class="k">확인</span><span>${E.ask}</span><span class="k">수업</span><span>${E.next}</span></div>
+  <p class="xs muted" style="margin:4px 0 0">한 번의 대화로 학생을 단정하지 마세요. 다른 교과와 활동에서의 모습을 함께 봅니다. 이 문항에 저항형 기록은 없습니다. 저항형은 기록이 비어 있거나 과제와 무관한 대화로 나타나기 쉬워, 대화 내용만으로는 잘 드러나지 않습니다.</p>`}
+function labMode(k){labUpd(r=>{r.mode=r.mode===k?null:k});labReRender()}
 /* ---------- 답안 근거 문장 (요소별, 예시 채점의 근거) ---------- */
 /* 각 칸: 답안 속 문장(정확히 일치) · 여러 개면 배열 · 없으면 null */
 ;[
@@ -1831,6 +1943,9 @@ P.lab=(opt)=>{
    <div class="stepbox${full?'':' locked'}"><div class="sh"><span class="n">3</span><span>${L.isLog?AQ(L).q:term(AQ(L).q,'답안을 AI가 썼을지 판단해 보는 연습입니다. 단정이 아니라 꼬리 질문으로 확인할 이유를 찾는 일입니다.')}</span></div>
     ${full?`<p class="xs muted" style="margin:0 0 6px">${AQ(L).note}</p>
     <div class="yn"><button type="button" class="${R.ai===true?'on':''}" onclick="labAI(true)">${AQ(L).yes}</button><button type="button" class="${R.ai===false?'on':''}" onclick="labAI(false)">${AQ(L).no}</button></div>`:'<p class="lockmsg">1단계 채점을 마치면 열립니다.</p>'}</div>
+   ${L.modeEx?`<div class="stepbox${full?'':' locked'}"><div class="sh"><span class="n">4</span><span>${term('참여 양상','참여(배움에 쏟는 정도)와 주도성(배움의 방향에 영향을 주려는 힘)으로 본 학생의 모습입니다. 고정된 유형이 아니라 지금의 상태입니다.')} 읽기</span> <span class="xs muted" style="font-weight:400">선택 · 점수와 무관</span></div>
+    ${full?`<p class="xs muted" style="margin:0 0 6px">이 대화에서 보이는 모습을 고르세요. 한 번의 기록으로 단정하기 어렵다면 ‘판단 보류’도 좋은 답입니다. <button class="lnk" type="button" onclick="go('how',{},1);jump('h-mode')">네 가지 양상 보기</button></p>
+    <div class="yn mq5">${MLAB.map((t,k)=>`<button type="button" class="${R.mode===k?'on':''}" onclick="labMode(${k})">${t}</button>`).join('')}</div>`:'<p class="lockmsg">1단계 채점을 마치면 열립니다.</p>'}</div>`:''}
    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn pri" type="button" onclick="labCheck()">예시와 비교하기</button></div>
    <div class="err" id="labErr"></div>`;
   const right=demo?labDemo(i,a):R.done?`<div class="panel">${labResult(i,a)}${labMine(i,a)}</div>`:`<div class="panel">${form}</div>`;
@@ -1879,7 +1994,7 @@ function labGrow(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
 function labMine(i,a){const L=LAB[i],R=labRec(i,a),f=labFb3Of(R);const n=f.filter(x=>x.trim()).length;
   return `<div class="mine-sum"><div class="ms-h"><b>내 채점</b><button class="btn sm" type="button" onclick="labRedo()">다시 채점</button></div>
   <p>${L.rb.map((rb,r)=>`${rb[0]} <b>${L.lv[R.sc[r]]}</b>`).join(' · ')}</p>
-  <p class="muted">피드백 ${n?n+'줄':'없음'} · ${AQ(L).lab}: ${R.ai?AQ(L).yes:AQ(L).no}</p></div>`}
+  <p class="muted">피드백 ${n?n+'줄':'없음'} · ${AQ(L).lab}: ${R.ai?AQ(L).yes:AQ(L).no}${L.modeEx?' · 참여 양상: '+(R.mode==null?'고르지 않음':MLAB[R.mode]):''}</p></div>`}
 
 const REC=2;
 const NUMC='①②③④⑤';
@@ -1913,7 +2028,7 @@ function labDemo(i,a){const L=LAB[i],A=L.ans[a];
   <div class="fbx"><span class="k">목표</span><span>${A.fb[0]}</span><span class="k">현재</span><span>${A.fb[1]}</span><span class="k">다음</span><span>${A.fb[2]}</span></div>
   <div class="sh" style="margin:12px 0 2px">${AQ(L).lab}</div>
   <p class="small" style="margin:0 0 12px">${A.ai?'<b>'+AQ(L).yesR+'</b> '+A.ai:'<b>'+AQ(L).noR+'</b> '+(A.nai||'우리 반 자료를 쓰고, 학년 수준의 표현과 생각의 흔적이 있습니다.')}</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="button" onclick="labAns(1)">이제 직접 해 보기: 답안 B</button><button class="btn" type="button" onclick="CUR.opt.demo=0;labReRender()">답안 A도 직접 채점</button></div>
+  ${L.modeEx?`<div class="sh" style="margin:12px 0 2px">참여 양상 읽기</div>${labModeRes(L,a,null)}<div style="height:12px"></div>`:''}<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="button" onclick="labAns(1)">이제 직접 해 보기: 답안 B</button><button class="btn" type="button" onclick="CUR.opt.demo=0;labReRender()">답안 A도 직접 채점</button></div>
   <p class="xs muted" style="margin:8px 0 0">시범으로 본 답안은 채점 기록에 들어가지 않습니다.</p></div>`}
 
 function labMatch(i,k){const r=labRec(i,k);if(!r.done)return '';const m=r.sc.filter((v,j)=>v===LAB[i].ans[k].sc[j]).length;return `<span class="mc" title="예시와 일치한 요소 수">${m}/${r.sc.length}</span>`}
@@ -1935,6 +2050,7 @@ function labResult(i,a){const L=LAB[i],A=L.ans[a],R=labRec(i,a);const aiR=!!A.ai
   ${back}
   <div class="sh" style="margin:12px 0 2px">어디서 왜 달랐나 <span class="xs muted" style="font-weight:400">줄을 누르면 답안의 근거 문장이 깜빡입니다</span></div>
   ${L.rb.map((rb,r)=>{const ok=R.sc[r]===A.sc[r];return `<button type="button" class="mrow cmp${ok?'':' diff'}" onclick="labEv(${r})"><span><span class="dn">${NUMC[r]}</span><b>${rb[0]}</b><br><span class="${ok?'mk-ok':'mk-no'}">${ok?'일치':'차이'}</span></span><span>나: ${L.lv[R.sc[r]]} · 예시: <b>${L.lv[A.sc[r]]}</b><br><span class="muted">${A.why[r]}${A.ev&&A.ev[r]?'':' · 답안에 해당 문장 없음'}</span></span></button>`}).join('')}
+  ${L.modeEx?`<div class="sh" style="margin:14px 0 4px">참여 양상 읽기 <span class="xs muted" style="font-weight:400">점수와 무관</span></div>${labModeRes(L,a,R)}`:''}
   <details class="rdet"><summary>예시 피드백 · 내 피드백 · ${AQ(L).lab} 해설</summary>
   <div class="sh" style="margin:10px 0 2px">예시 피드백</div>
   <div class="fbx"><span class="k">목표</span><span>${A.fb[0]}</span><span class="k">현재</span><span>${A.fb[1]}</span><span class="k">다음</span><span>${A.fb[2]}</span></div>
@@ -1974,7 +2090,7 @@ ${first?`<div class="start"><div><div class="t">5학년 과학 ‘물에 녹는 
 :`<div class="stat"><div><div class="v">${all.done}/${LAB.length*5}</div><div class="k">채점한 답안</div></div><div><div class="v">${all.rate}%</div><div class="k">예시 채점과 일치율</div></div><div><div class="v">${all.aiOk}/${all.aiT}</div><div class="k">AI 판별·의존 판단</div></div></div>`}
 <div class="labgrp"><h2>서술형 답안</h2><span class="s">6문항 · 초등 4 · 중·고 2</span></div>
 <div class="lrows">${LAB.filter(L=>!L.isLog).map(L=>labRow(L,LAB.indexOf(L))).join('')}</div>
-<div class="labgrp"><h2>AI 대화 기록</h2><span class="s">학생이 AI에 쓴 질문을 채점하는 새 유형</span></div>
+<div class="labgrp"><h2>AI 대화 기록</h2><span class="s">학생이 AI에 쓴 질문을 채점하는 새 유형 · 참여 양상 읽기 포함</span></div>
 <div class="lrows">${LAB.filter(L=>L.isLog).map(L=>labRow(L,LAB.indexOf(L))).join('')}</div>
 <p class="xs muted" style="margin:8px 0 0"><span class="rvtag">검토 전 예시</span> 해당 교과 교사의 검토를 아직 거치지 않은 문항입니다. 수업에 쓰기 전에 교과 선생님과 함께 살펴보세요.</p>
 <div class="labgrp"><h2>협의회에서 쓰기</h2><span class="s">동료와 함께 채점 기준을 맞추는 순서</span></div>
@@ -2002,11 +2118,11 @@ function labRedo(){labUpd(r=>{r.done=false});labReRender()}
 function labClearItem(i){if(!ask('95714','이 문항의 채점 기록을 지울까요? 한 번 더 누르면 지워집니다'))return;const s=labSt();for(let a=0;a<5;a++)delete s[i+'-'+a];labSave(s);CUR.opt.ans=0;labReRender();toast('기록을 지웠습니다')}
 function labClearAll(){if(!ask('32208','모든 채점 기록을 지울까요? 한 번 더 누르면 지워집니다'))return;labSave({});labReRender();toast('기록을 지웠습니다')}
 function labCopy(){const s=labSt();let out='[AI 시대 수업·평가 한눈에] 내 채점 결과\n';
-  LAB.forEach((L,i)=>{let line=[];for(let a=0;a<5;a++){const r=s[i+'-'+a];if(r&&r.done)line.push(AL[a]+': '+r.sc.map(v=>L.lv[v]).join('/')+(r.ai?' (AI 의심)':''))}
+  LAB.forEach((L,i)=>{let line=[];for(let a=0;a<5;a++){const r=s[i+'-'+a];if(r&&r.done)line.push(AL[a]+': '+r.sc.map(v=>L.lv[v]).join('/')+(r.ai?' (AI 의심)':'')+(L.modeEx&&r.mode!=null?' (양상: '+MLAB[r.mode]+')':''))}
     if(line.length)out+=`\n■ ${L.g} ${L.s} — ${L.t}\n요소: ${L.rb.map(x=>x[0]).join(' / ')}\n${line.join('\n')}\n`});
   if(out.split('\n').length<3){toast('아직 완료한 채점이 없습니다');return}copyText(out)}
 function labPrint(i){const L=LAB[i];const w=window.open('','_blank');if(!w){toast('팝업이 차단되었습니다. 팝업을 허용해 주세요');return}
-  const grid=L.ans.map((A,a)=>`<div class="a"><h3>답안 ${AL[a]}</h3><p class="t">${esc(A.t)}</p><table><tr><th>요소</th>${L.lv.map(x=>`<th>${x}</th>`).join('')}</tr>${L.rb.map(rb=>`<tr><td>${rb[0]}</td>${L.lv.map(()=>'<td>□</td>').join('')}</tr>`).join('')}</table><p>${AQ(L).q.replace('이 답안, ','')} □ ${AQ(L).yes} □ ${AQ(L).no} &nbsp;&nbsp; 피드백:</p><div class="line"></div><div class="line"></div></div>`).join('');
+  const grid=L.ans.map((A,a)=>`<div class="a"><h3>답안 ${AL[a]}</h3><p class="t">${esc(A.t)}</p><table><tr><th>요소</th>${L.lv.map(x=>`<th>${x}</th>`).join('')}</tr>${L.rb.map(rb=>`<tr><td>${rb[0]}</td>${L.lv.map(()=>'<td>□</td>').join('')}</tr>`).join('')}</table><p>${AQ(L).q.replace('이 답안, ','')} □ ${AQ(L).yes} □ ${AQ(L).no}</p>${L.modeEx?'<p>참여 양상(선택): □ 승객형 □ 성취형 □ 저항형 □ 탐구형 □ 판단 보류</p>':''}<p>피드백:</p><div class="line"></div><div class="line"></div></div>`).join('');
   w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>채점지 - ${L.g} ${L.s}</title><style>body{font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:13px;line-height:1.6;margin:24px;color:#111}h1{font-size:18px;margin:0 0 4px}h3{font-size:14px;margin:0 0 4px}.box{border:1px solid #999;padding:8px 10px;margin:8px 0}.a{border-top:1px solid #999;padding-top:10px;margin-top:12px;page-break-inside:avoid}.t{background:#f4f4f4;padding:8px}table{border-collapse:collapse;width:100%;margin:6px 0}th,td{border:1px solid #999;padding:4px 6px;text-align:center}td:first-child{text-align:left}.line{border-bottom:1px solid #bbb;height:24px}.rb td{text-align:left;font-size:12px}</style></head><body>
   <h1>협의회용 채점지 — ${L.g} ${L.s}: ${L.t}</h1><p>채점자: ____________ 날짜: ____________</p>
   <div class="box"><b>문항</b> ${L.q}<br><b>교실 자료(${L.ctx[0]})</b><br>${L.ctx[1]}</div>
@@ -2096,6 +2212,10 @@ const BANK=[
  ['질문을 잘못 읽었을 때',['문제에 밑줄을 그어 보세요. 무엇을, 어떻게 바꾸면, 무엇을 묻는지 찾은 뒤 다시 써 볼까요?','지금 쓴 내용도 맞는 관찰이에요. 이번 문제가 묻는 것은 ○○이에요.']],
  ['AI 의존이 의심될 때 (확인 질문)',['이 문장은 어떻게 쓰게 됐는지 이야기해 줄래?','○○라는 말은 어디서 알게 됐어? 네 말로 다시 설명해 볼래?','이 답을 우리 반 자료로 다시 쓴다면 어떻게 바뀔까?','이 부분을 동생에게 설명한다면 어떻게 말하겠니?']],
  ['질문 바꿔 주기 (AI 대화 기록)',['“몇 숟가락 녹아?” 대신 “우리 모둠은 ○숟가락이 녹았는데 왜 그럴까?”처럼 우리 결과를 넣어 물어보세요.','“정답만 알려 줘” 대신 내 예측을 먼저 말하고 “맞는지 따져 줘”라고 해 보세요.','“답은 말하지 말고, 내가 놓친 것만 알려 줘”라고 부탁해 보세요.','AI가 말한 이유 중 우리가 확인할 수 있는 것을 골라 한 번 더 물어보세요.','“네가 말한 것 중에 틀릴 수 있는 건 뭐야?”로 AI의 답도 따져 보세요.']],
+ ['승객형 학생에게 (작은 질문으로)',['오늘 배운 것 중 하나만 골라 “왜?”를 붙여 볼까?','맞든 틀리든 괜찮아. 둘 중 어느 쪽인지만 골라 볼래?','네가 쓴 이 한 줄을 다음 시간 활동에 써도 될까?','이 내용이 네 생활 어디에 있을지 하나만 찾아볼래?']],
+ ['성취형 학생에게 (점수 밖 질문으로)',['점수와 상관없이, 이 단원에서 더 알고 싶어진 것은 뭐야?','완성도는 충분해. 이번에는 버린 생각 하나와 그 까닭을 적어 볼까?','처음 초안에서 고친 부분이 이번 과제에서 가장 좋은 부분이었어.','정답이 정해진 문제가 아니야. 네가 고른 답의 근거를 보여 줘.']],
+ ['저항형 학생에게 (감정 인정과 범위 정한 선택)',['이 활동이 지루하게 느껴질 수 있어. 그래도 하는 까닭은 ○○ 때문이야.','둘 중 하나를 골라 볼래? ○○로 해도 되고 ○○로 해도 돼.','이 방식이 왜 별로인지 말해 줄래? 바꿀 수 있는 건 바꿔 볼게.','이 AI 답에서 틀린 곳 하나만 찾아 줄래? 네 눈이 필요해.']],
+ ['탐구형 학생에게 (근거와 마무리)',['그 생각이 맞다는 증거는 뭐야? 반대 증거는 없을까?','질문이 아주 좋아. 이번에는 하나를 골라 끝까지 마무리해 볼까?','다음 시간 활동을 네 질문으로 시작해도 될까?','AI 설명 두 개를 비교해서 어느 쪽이 더 믿을 만한지 따져 봐.']],
  ['다음 단계 제안 (다음)',['다음에는 조건이 바뀌었을 때(○○가 두 배라면) 어떻게 될지도 예측해 보세요.','이번에 쓴 글을 친구에게 설명하고, 친구의 질문 하나에 답해 보세요.','“그렇지만 ~”으로 시작하는 반박 문장을 하나 더해 보세요.','다시 한다면 무엇을 그대로 두고 무엇을 바꿀지 표로 정리해 보세요.']]
 ];
 
@@ -2123,6 +2243,38 @@ function logForm(kind){if(kind==='e')return `<h3 style="margin-top:0">AI 사용 
 function logPrint(kind){const w=window.open('','_blank');if(!w){toast('팝업이 차단되었습니다');return}
   w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>AI 사용 기록지</title><style>body{font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:13px;margin:28px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #777;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f0f0f0}</style></head><body>${logForm(kind)}<script>window.onload=function(){window.print()}<\/script></body></html>`);w.document.close()}
 
+/* 누구를 위한 수업인가 점검기: [질문, 양상 번호, 보완 제안] */
+const LKQ=[
+ ['조용한 학생의 생각까지 확인하는 장치(출구 카드, 한 줄 쓰기, 짝 대화)가 있는가?',0,'수업 끝에 한 줄 쓰기나 출구 카드를 받으세요. 조용함을 이해로 착각하지 않게 됩니다.'],
+ ['선택권을 줄 때 범위를 정한 선택지(둘 중 하나)도 함께 주는가?',0,'열린 선택만 주면 “뭘 해야 할지 모르는” 학생이 생깁니다. 둘 중 하나를 고르는 선택지를 함께 두세요.'],
+ ['성적에 반영하지 않는 탐구·질문 구간이 있는가?',1,'평가가 걸리지 않은 10분이라도 두세요. 평가가 걸리면 탐구조차 점수 최적화의 대상이 됩니다.'],
+ ['결과물만이 아니라 고쳐 간 과정(초안, 수정, 버린 생각)을 인정하는가?',1,'초안과 수정본을 함께 받고, 무엇을 왜 고쳤는지를 피드백하세요.'],
+ ['활동을 요구할 때 까닭을 설명하고, 하기 싫은 마음을 인정하는 말을 하는가?',2,'“지루할 수 있어. 그래도 하는 까닭은 ○○야.”처럼 이유와 감정 인정을 함께 건네세요.'],
+ ['학생이 활동 방식에 이의를 제기하거나 의견을 낼 정당한 통로가 있는가?',2,'“이렇게 바꾸면 해 볼 의향 있음” 쪽지처럼 거부를 협상으로 바꿀 통로를 여세요.'],
+ ['기본 과제를 먼저 끝낸 학생이 갈 확장 경로가 있는가?',3,'심화 질문이나 자율 탐구 과제를 미리 준비해 두세요. 기다리는 시간이 길면 탐구형도 이탈합니다.'],
+ ['학생의 질문이나 제안이 실제로 수업 내용·순서에 반영되는 순간이 있는가?',3,'학생이 만든 질문 하나로 다음 활동을 시작해 보세요. 수업에 영향을 미친 경험이 주도성을 키웁니다.']
+];
+let LK=store.get('lk',{q:'',a:Array(LKQ.length).fill(null)});
+function lkCnt(){const n=LK.a.filter(x=>x!==null).length;const b=document.getElementById('lkBtn');if(b)b.textContent=`점검 결과 보기 (${n}/${LKQ.length} 답함)`}
+function lkSet(k,v){LK.a[k]=v;store.set('lk',LK);lkCnt();document.querySelectorAll(`[data-lk="${k}"] button`).forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===v));document.getElementById('lkErr').classList.remove('show')}
+function lkReset(){LK={q:'',a:Array(LKQ.length).fill(null)};store.set('lk',LK);rerenderTools(6)}
+function covSVG(cov){
+  const x0=120,xm=380,x1=640,y0=20,ym=170,y1=320,gp=3,W=680,H=360,w=xm-x0-gp,h=ym-y0-gp;
+  const Q=[[x0,ym+gp,1,0],[xm+gp,ym+gp,0,0],[x0,y0,1,1],[xm+gp,y0,0,1]];
+  const LB={full:'갖춤',part:'일부',none:'빠지기 쉬움'};
+  let g='';Q.forEach((q,k)=>{const st=cov[k][0],m=MODES[k],tx=q[2]?q[0]+18:x1-18,an=q[2]?'start':'end',ny=q[3]?q[1]+34:y1-40;
+    const rs=st==='full'?'fill="var(--card)" stroke="var(--ink)" stroke-width="1.8"':st==='part'?'fill="var(--card)" stroke="var(--line2)" stroke-width="1.2"':'fill="var(--pens)" stroke="var(--pen)" stroke-width="2" stroke-dasharray="7 5"';
+    g+=`<rect x="${q[0]}" y="${q[1]}" width="${w}" height="${h}" rx="4" ${rs}/><text x="${tx}" y="${ny}" text-anchor="${an}" class="fn"${st==='none'?' fill="var(--pen2)"':''}>${m.n}</text><text x="${tx}" y="${ny+22}" text-anchor="${an}" class="fs">${LB[st]} (${cov[k][1]}/2)</text>`});
+  const ax=`<text x="${x0}" y="${y1+26}" class="fs">낮음</text><text x="${xm}" y="${y1+26}" text-anchor="middle" class="fl">참여 →</text><text x="${x1}" y="${y1+26}" text-anchor="end" class="fs">높음</text><text x="${x0-10}" y="${y0+14}" text-anchor="end" class="fs">높음</text><text x="${x0-10}" y="${y1-4}" text-anchor="end" class="fs">낮음</text><text transform="translate(${x0-44} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle" class="fl">주도성 →</text>`;
+  return `<svg class="fig" style="max-width:680px" viewBox="0 0 ${W} ${H}" role="img" aria-label="내 수업이 생각하고 있는 학생: ${cov.map((c,k)=>MODES[k].n+' '+LB[c[0]]).join(', ')}"><title>내 수업의 참여 양상 지도</title>${g}${ax}</svg>`}
+function lkRun(){const e=document.getElementById('lkErr');if(LK.a.some(x=>x===null)){e.textContent='8개 질문에 모두 답해 주세요.';e.classList.add('show');return}
+  const cov=[0,1,2,3].map(m=>{const y=LKQ.filter((c,k)=>c[1]===m&&LK.a[k]).length;return [y===2?'full':y?'part':'none',y]});
+  const nNone=cov.filter(c=>c[0]==='none').length,nFull=cov.filter(c=>c[0]==='full').length;
+  const lv=nFull===4?['ok','var(--ok)','네 모습의 학생을 두루 생각한 설계입니다','실제 수업에서 이 장치들이 지켜지는지, 학생 반응으로 확인해 보세요.']:nNone===0?['wa','#e0a030','대부분의 학생을 생각했지만 빈틈이 있습니다','일부만 갖춘 칸의 보완 제안을 살펴보세요.']:['no','var(--no)','이 수업에서 놓치기 쉬운 학생이 있습니다','빨간 점선 칸의 학생에게 이 수업은 다르게 작동할 수 있습니다. 아래 제안부터 적용하세요.'];
+  const fix=[0,1,2,3].filter(m=>cov[m][0]!=='full').map(m=>`<li><b>${MODES[m].n}</b>${LKQ.map((c,k)=>c[1]===m&&!LK.a[k]?`<br><span class="small">${c[2]}</span>`:'').join('')}<br><button class="lnk small" onclick="modeI=${m};go('how',{},1);jump('h-mode')">이 학생 자세히 보기</button></li>`).join('');
+  document.getElementById('lkOut').innerHTML=`<div class="panel" style="margin-top:14px"><h3>내 수업이 생각하고 있는 학생</h3>${covSVG(cov)}<p class="fig-note">진한 테두리는 갖춘 칸, 빨간 점선은 이 수업 설계에서 빠지기 쉬운 학생입니다. 학생을 나누는 그림이 아니라 수업 설계를 비춰 보는 그림입니다.</p></div><div class="light" style="background:var(--${lv[0]}s);border:1px solid var(--line)"><div class="dot" style="background:${lv[1]}"></div><div><b style="font-size:17px">${lv[2]}</b> <span class="muted small">(${LK.a.filter(Boolean).length}/${LKQ.length})</span><br><span class="small">${lv[3]}</span></div></div>
+  ${fix?`<h3>보완 제안</h3><ul class="l">${fix}</ul><p class="small">학생에게 건넬 말은 <button class="lnk" onclick="rerenderTools(4)">피드백 문장 모음</button>의 양상별 묶음을 참고하세요.</p>`:''}`;
+  jump('lkOut')}
 function rerenderTools(tab){CUR.opt.tab=tab;const y=window.scrollY;render('tools',CUR.opt);hist('replaceState',{page:'tools',opt:CUR.opt});window.scrollTo(0,y)}
 
 P.tools=(opt)=>{const T=[
@@ -2150,11 +2302,15 @@ P.tools=(opt)=>{const T=[
   ${RV.map((c,k)=>`<div class="panel" id="rv${k}"><p class="small muted">${c.ctx}</p><div class="quote"><b>AI가 쓴 피드백</b><br>${c.fb}</div>
   <p class="small" style="margin:10px 0 4px"><b>문제라고 생각하는 것을 모두 고르세요</b></p>
   ${c.op.map(o=>`<label style="display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:14.5px;cursor:pointer"><input type="checkbox" onchange="document.getElementById('rvErr${k}').classList.remove('show')"> <span style="flex:1">${o[0]}</span><span class="m xs"></span></label>`).join('')}
-  <button class="btn sm pri" style="margin-top:8px" onclick="rvCheck(${k})">확인</button><div class="err" id="rvErr${k}"></div><div id="rvOut${k}" style="margin-top:8px"></div></div>`).join('')}`]
+  <button class="btn sm pri" style="margin-top:8px" onclick="rvCheck(${k})">확인</button><div class="err" id="rvErr${k}"></div><div id="rvOut${k}" style="margin-top:8px"></div></div>`).join('')}`],
+ ['누구를 위한 수업인가',`<p>내 수업 설계가 어떤 학생을 놓치기 쉬운지 8가지 질문으로 점검합니다. 학생을 진단하는 도구가 아니라 <b>수업 설계</b>를 돌아보는 도구입니다. 네 가지 참여 양상은 <button class="lnk" onclick="go('how',{},1);jump('h-mode')">같은 수업, 다른 학생</button>에서 볼 수 있습니다.</p>
+  <textarea class="in" placeholder="(선택) 점검할 수업이나 단원을 적어 두세요. 이 브라우저에만 저장됩니다." oninput="LK.q=this.value;store.set('lk',LK)">${esc(LK.q)}</textarea>
+  <div class="panel" style="margin-top:12px">${LKQ.map((c,k)=>`<div class="chk"><div class="q">${k+1}. ${c[0]} <span class="xs muted">· ${MODES[c[1]].n}</span></div><div class="yn" data-lk="${k}"><button type="button" data-v="1" class="${LK.a[k]===true?'on':''}" onclick="lkSet(${k},true)">예</button><button type="button" data-v="0" class="${LK.a[k]===false?'on':''}" onclick="lkSet(${k},false)">아니오</button></div></div>`).join('')}</div>
+  <div style="display:flex;gap:8px"><button class="btn pri" id="lkBtn" onclick="lkRun()">점검 결과 보기 (${LK.a.filter(x=>x!==null).length}/${LKQ.length} 답함)</button><button class="btn" onclick="lkReset()">처음부터</button></div><div class="err" id="lkErr"></div><div id="lkOut"></div>`]
  ];
  if(opt.tab==null){
-  const D=[['clip','AI 내성 점검기','내 문항이 AI로 대신하기 쉬운지 8가지 질문으로 진단','평가계획을 세울 때'],['cmp','루브릭 만들기','평가요소와 수준을 입력해 채점기준표 만들기','서술형 문항을 낼 때'],['spark','AI 채점 보조 프롬프트','루브릭과 답안으로 AI 채점 보조용 프롬프트 만들기','채점 부담을 덜고 싶을 때'],['pen','AI 사용 기록지','AI 사용을 허용하는 과제에 함께 받는 기록지','AI 허용 과제를 낼 때'],['talk','피드백 문장 모음','목표·현재·다음 단계로 정리한 피드백 문장','피드백을 쓸 때'],['head','AI 피드백 검토 연습','AI가 쓴 피드백의 문제점 찾기','AI 피드백을 쓰기 전에']];
-  return `${crumb(TT('tools'))}<h1>도구함</h1><p class="lead">평가를 설계하고 운영할 때 바로 쓰는 도구입니다. 입력한 내용은 이 브라우저에만 저장됩니다.</p>
+  const D=[['clip','AI 내성 점검기','내 문항이 AI로 대신하기 쉬운지 8가지 질문으로 진단','평가계획을 세울 때'],['cmp','루브릭 만들기','평가요소와 수준을 입력해 채점기준표 만들기','서술형 문항을 낼 때'],['spark','AI 채점 보조 프롬프트','루브릭과 답안으로 AI 채점 보조용 프롬프트 만들기','채점 부담을 덜고 싶을 때'],['pen','AI 사용 기록지','AI 사용을 허용하는 과제에 함께 받는 기록지','AI 허용 과제를 낼 때'],['talk','피드백 문장 모음','목표·현재·다음 단계로 정리한 피드백 문장','피드백을 쓸 때'],['head','AI 피드백 검토 연습','AI가 쓴 피드백의 문제점 찾기','AI 피드백을 쓰기 전에'],['quad','누구를 위한 수업인가','내 수업 설계가 놓치기 쉬운 학생을 8가지 질문으로 점검','수업을 설계하거나 돌아볼 때']];
+  return `${crumb(TT('tools'))}<h1>도구함</h1><p class="lead">수업과 평가를 설계하고 운영할 때 바로 쓰는 도구입니다. 입력한 내용은 이 브라우저에만 저장됩니다.</p>
   <div class="tcards">${D.map((d,k)=>`<button class="tcard" onclick="go('tools',{tab:${k}})"><span class="ic">${IC[d[0]]}</span><span class="t">${d[1]}</span><span class="d">${d[2]}</span><span class="w">${d[3]}</span></button>`).join('')}</div>${pnav('tools')}`}
  const t=opt.tab;
  const h=tabs('tools',T,t);
@@ -2167,6 +2323,16 @@ P.refs=()=>{const R=[
  ['연구 원고',[['송진웅(2026). 「AI 시대, 서·논술형 평가의 방향」. 『전남광주교육 이슈 & 정책』 2호. 전남광주통합특별시교육청교육연구정보원.','평가의 of·for·as 전환, 채점기준표 제작 절차, 채점자 간 일치도',['why','assess']],['김진희(2026). 「AI 시대의 교육, 다시 기본을 묻다」. 『전남광주교육 이슈 & 정책』 2호.','AI 시대 기본역량, 교육부·시도교육청 정책 동향',['what','why']]]],
  ['교육청 자료',[['경기도교육청. 『2022 개정 교육과정 기반 수업설계 도움자료: 탐구-실행-성찰과정 프레임워크 2.0』.','핵심 아이디어, 탐구 질문(사실적·개념적·논쟁적), 탐구-실행-성찰 흐름',['how']]]],
  ['해외 문헌',[['Black, P. & Wiliam, D.(1998). Inside the Black Box: Raising Standards Through Classroom Assessment.','형성평가',['why']],['Hattie, J. & Timperley, H.(2007). The Power of Feedback. Review of Educational Research.','피드백의 세 질문(목표·현재·다음)',['assess','lab']],['Petrilli, M. J.(2026.10.21.). 『Messy Jobs: The Work That AI Cannot Reach』 서평. Education Next.','‘지저분한 일’, 초기 경력 파이프라인 논의 — 2차 요약 자료를 참고했으므로 원문 확인 권장',['why']]]],
+ ['학습 참여와 주도성',[
+  ['Winthrop, R., Shoukry, Y. & Nitkin, D.(2025.1.). The Disengagement Gap: Why Student Engagement Isn’t What Parents Expect. Brookings Institution, Center for Universal Education · Transcend.','네 가지 참여 양상(승객형·성취형·저항형·탐구형), 학생 참여에 대한 학생·학부모 인식 차이 조사',['how','why','assess']],
+  ['Anderson, J. & Winthrop, R.(2025). The Disengaged Teen: Helping Kids Learn Better, Feel Better, and Live Better. Crown.','참여와 주도성의 구분, 고정된 유형이 아닌 상태(Mode)로서의 참여 양상',['how','why']],
+  ['Fredricks, J. A., Blumenfeld, P. C. & Paris, A. H.(2004). School Engagement: Potential of the Concept, State of the Evidence. Review of Educational Research, 74(1), 59–109.','행동적·정서적·인지적 참여의 구분',['how']],
+  ['Reeve, J.(2013). How Students Create Motivationally Supportive Learning Environments for Themselves: The Concept of Agentic Engagement. Journal of Educational Psychology, 105(3), 579–595.','주체적 참여(학생이 수업에 의견을 내고 영향을 주는 참여)',['how']],
+  ['Ryan, R. M. & Deci, E. L.(2000). Self-Determination Theory and the Facilitation of Intrinsic Motivation, Social Development, and Well-Being. American Psychologist, 55(1), 68–78.','자기결정성이론: 외부 요구의 내면화와 자율적·통제된 동기',['how']],
+  ['Skinner, E. A. & Belmont, M. J.(1993). Motivation in the Classroom: Reciprocal Effects of Teacher Behavior and Student Engagement Across the School Year. Journal of Educational Psychology, 85(4), 571–581.','참여가 낮은 학생에게 교사가 통제를 늘리는 상호 순환',['how']],
+  ['Jang, H., Reeve, J. & Deci, E. L.(2010). Engaging Students in Learning Activities: It Is Not Autonomy Support or Structure but Autonomy Support and Structure. Journal of Educational Psychology, 102(3), 588–600.','자율성 지지와 구조를 함께 제공하기 (범위를 정한 선택)',['how']],
+  ['Cronbach, L. J. & Snow, R. E.(1977). Aptitudes and Instructional Methods. Irvington.','적성·처치 상호작용: 교수법의 효과는 학습자의 조건과 함께 나타남',['why','how']],
+  ['Willis, P.(1977). Learning to Labour. Saxon House.','학생 저항을 결함으로도, 낭만으로도 보지 않는 관점',['how']]]],
  ['보도',[['경기도교육청 ‘AX 경기교육 대전환 공청회’(2026.11.9.) 관련 언론 보도.','학교급별 AI 사용 기준안 논의',['why','how']]]]
 ];
 return `${crumb(TT('refs'))}
